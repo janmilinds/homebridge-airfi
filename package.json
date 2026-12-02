@@ -34,7 +34,7 @@
     "ventilation unit"
   ],
   "dependencies": {
-    "i18next": "^25.2.1",
+    "i18next": "^26.7.2",
     "i18next-fs-backend": "^2.3.1",
     "jsonschema": "^1.4.1",
     "modbus-serial": "^8.0.23",
