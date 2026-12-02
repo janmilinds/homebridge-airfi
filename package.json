@@ -16,8 +16,8 @@
   },
   "homepage": "https://github.com/janmilinds/homebridge-airfi#readme",
   "engines": {
-    "homebridge": "^1.8.0 || ^2.0.0-beta.0",
-    "node": "^20.16.0 || ^22.5.1 || ^24.0.0"
+    "homebridge": "^1.8.0 || ^2.0.0",
+    "node": "^20.16.0 || ^22.5.1 || ^24.0.0 || ^26.0.0"
   },
   "main": "dist/index.js",
   "scripts": {
@@ -28,6 +28,7 @@
   },
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
     "airfi",
     "air handling unit",
     "ventilation unit"
