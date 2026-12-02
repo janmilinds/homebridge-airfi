@@ -16,8 +16,8 @@
   },
   "homepage": "https://github.com/janmilinds/homebridge-airfi#readme",
   "engines": {
-    "homebridge": "^1.8.0 || ^2.0.0-beta.0",
-    "node": "^20.16.0 || ^22.5.1 || ^24.0.0"
+    "homebridge": "^1.8.0 || ^2.0.0",
+    "node": "^20.16.0 || ^22.5.1 || ^24.0.0 || ^26.0.0"
   },
   "main": "dist/index.js",
   "scripts": {
@@ -28,32 +28,32 @@
   },
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
     "airfi",
     "air handling unit",
     "ventilation unit"
   ],
   "dependencies": {
-    "i18next": "^25.2.1",
+    "i18next": "^26.7.2",
     "i18next-fs-backend": "^2.3.1",
     "jsonschema": "^1.4.1",
     "modbus-serial": "^8.0.23",
     "semver": "^7.6.2"
   },
   "devDependencies": {
-    "@eslint/js": "^9.13.0",
-    "@types/eslint__js": "^8.42.3",
+    "@eslint/js": "^10.0.1",
     "@types/eslint-config-prettier": "^6.11.3",
-    "@types/node": "^24.7.1",
+    "@types/node": "^26.2.0",
     "@types/semver": "^7.5.8",
-    "eslint": "^9.13.0",
+    "eslint": "^10.9.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.0.0",
-    "homebridge": "^1.7.0",
-    "nodemon": "^3.0.1",
+    "homebridge": "^2.4.0",
+    "nodemon": "^3.1.14",
     "prettier": "^3.0.3",
-    "rimraf": "^6.0.1",
-    "ts-node": "^10.3.0",
-    "typescript": "^5.6.3",
-    "typescript-eslint": "^8.11.0"
+    "rimraf": "^6.1.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0"
   }
 }
