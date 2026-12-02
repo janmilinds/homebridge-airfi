@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3] - 2026-12-02
+
+### Fixed
+- #43 prevent concurrent device sync restarts from creating overlapping sync intervals, which could exhaust memory and crash Homebridge during connection instability
+- #45 harden device sync restart so that a previous sync interval is always cleared before a new one is started
+- #45 remove `#` from the accessory name (e.g. `Airfi Model 60 12345678`), as it is not allowed in HomeKit names and triggers a warning on Homebridge 2. Existing accessories keep working and are renamed on restart
+
 ## [2.1.2] - 2026-03-14
 
 ### Fixed
