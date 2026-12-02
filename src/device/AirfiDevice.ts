@@ -239,15 +239,19 @@ export class AirfiDevice extends EventEmitter {
     }
 
     this.isRestarting = true;
-    clearInterval(this.intervalId);
 
-    this.sequenceCount = 0;
-    this.log.warn(`Restarting device data sync in ${seconds} seconds...`);
+    try {
+      clearInterval(this.intervalId);
 
-    await sleep(seconds);
-    this.startPeriodicSync();
-    this.log.info('Device data sync restarted');
-    this.isRestarting = false;
+      this.sequenceCount = 0;
+      this.log.warn(`Restarting device data sync in ${seconds} seconds...`);
+
+      await sleep(seconds);
+      this.startPeriodicSync();
+      this.log.info('Device data sync restarted');
+    } finally {
+      this.isRestarting = false;
+    }
   }
 
   /**
@@ -271,6 +275,10 @@ export class AirfiDevice extends EventEmitter {
    * Start the periodic sync operations.
    */
   private startPeriodicSync(): void {
+    // Never leave a previous interval running, otherwise it can no longer be
+    // cleared and sync operations start to pile up.
+    clearInterval(this.intervalId);
+
     this.intervalId = setInterval(() => {
       this.deviceSync().catch((error: Error) => {
         this.log.error(`Device sync failed: ${error.message}`);
