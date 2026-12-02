@@ -168,7 +168,9 @@ export class AirfiHomebridgePlatform implements DynamicPlatformPlugin {
    */
   private addAccessories() {
     for (const device of this.config.devices) {
-      const displayName = `Airfi ${device.model} #${device.serialNumber}`;
+      // HomeKit names may only contain letters, numbers, spaces and common
+      // punctuation, and must start and end with a letter or number.
+      const displayName = `Airfi ${device.model} ${device.serialNumber}`;
       const uuid = this.createUUID(device.serialNumber);
 
       this.log.debug('Discovered device:', device);
