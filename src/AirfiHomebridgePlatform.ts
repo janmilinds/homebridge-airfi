@@ -143,10 +143,11 @@ export class AirfiHomebridgePlatform implements DynamicPlatformPlugin {
   /**
    * {@inheritDoc DynamicPlatformPlugin.configureAccessory}
    */
-  configureAccessory(accessory: PlatformAccessory<AirfiDeviceContext>) {
+  configureAccessory(accessory: PlatformAccessory) {
     // add the restored accessory to the accessories cache, so we can track if
-    // it has already been registered
-    this.accessories.push(accessory);
+    // it has already been registered. Cached accessories are always created by
+    // this plugin, so the context is known to be AirfiDeviceContext.
+    this.accessories.push(accessory as PlatformAccessory<AirfiDeviceContext>);
   }
 
   /**
