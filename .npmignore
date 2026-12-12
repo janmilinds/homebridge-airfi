@@ -143,3 +143,8 @@ web_modules/
 .pnp.*
 
 test/
+
+.agents
+
+AGENTS.md
+CLAUDE.md
