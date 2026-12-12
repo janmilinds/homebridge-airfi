@@ -42,13 +42,13 @@ The unit reports its software and map version as three digits, one per version p
 | 3.4 | 4.0.0            | 1–50  | 1–68    | status output valve, bypass state, CO2 reading, Modbus sensors   |
 | 3.6 | 4.1.0            | 1–52  | 1–68    | `3x00051`–`52`                                                   |
 
-The plugin refuses maps older than 1.5 and software 3.2.0.
+Maps older than 1.5 and software 3.2.0 are not supported; the plugin stops with an error.
 
 ## What the plugin uses
 
 ### Registers read per map version
 
-`AirfiFeatureManager.getRegisterLengths()` decides how many registers the plugin reads. A map version between two known
+`AirfiFeatureManager.getRegisterLengths()` sets how many registers the plugin reads. A map version between two known
 ones uses the lengths of the lower one; a newer, unknown map uses those of 2.7.
 
 | Map | Input read | Holding read | What the plugin enables                          |
@@ -62,23 +62,23 @@ ones uses the lengths of the lower one; a newer, unknown map uses those of 2.7.
 
 ### Registers
 
-| Register  | Plugin use                                             | Since |
-| --------- | ------------------------------------------------------ | ----- |
-| `3x00001` | accessory information: hardware version                | 1.5   |
-| `3x00002` | accessory information: software version; refuses 3.2.0 | 1.5   |
-| `3x00003` | register lengths and feature flags                     | 1.5   |
-| `3x00004` | Outdoor air sensor                                     | 1.5   |
-| `3x00006` | Extract air sensor                                     | 1.5   |
-| `3x00007` | Exhaust air sensor                                     | 1.5   |
-| `3x00008` | Supply air sensor, thermostat current temperature      | 1.5   |
-| `3x00023` | Extract air humidity sensor                            | 2.0   |
-| `4x00001` | fan speed; the plugin writes 1–5, never 0              | 1.5   |
-| `4x00005` | thermostat target, 10–21 °C in whole degrees           | 1.5   |
-| `4x00012` | fan Active, inverted: 0 home is Active                 | 1.5   |
-| `4x00050` | written with the thermostat target                     | 2.1   |
-| `4x00051` | Boosted cooling switch (offered from map 2.5)          | 2.1   |
-| `4x00057` | Sauna function switch                                  | 2.5   |
-| `4x00058` | Fireplace function switch                              | 2.5   |
+| Register  | Plugin use                                                 | Since |
+| --------- | ---------------------------------------------------------- | ----- |
+| `3x00001` | accessory information: hardware version                    | 1.5   |
+| `3x00002` | accessory information: software version; 3.2.0 is rejected | 1.5   |
+| `3x00003` | register lengths and feature flags                         | 1.5   |
+| `3x00004` | Outdoor air sensor                                         | 1.5   |
+| `3x00006` | Extract air sensor                                         | 1.5   |
+| `3x00007` | Exhaust air sensor                                         | 1.5   |
+| `3x00008` | Supply air sensor, thermostat current temperature          | 1.5   |
+| `3x00023` | Extract air humidity sensor                                | 2.0   |
+| `4x00001` | fan speed; the plugin writes 1–5, never 0                  | 1.5   |
+| `4x00005` | thermostat target, 10–21 °C in whole degrees               | 1.5   |
+| `4x00012` | fan Active, inverted: 0 home is Active                     | 1.5   |
+| `4x00050` | written with the thermostat target                         | 2.1   |
+| `4x00051` | Boosted cooling switch (offered from map 2.5)              | 2.1   |
+| `4x00057` | Sauna function switch                                      | 2.5   |
+| `4x00058` | Fireplace function switch                                  | 2.5   |
 
 ## Map 1.5
 
@@ -235,7 +235,7 @@ Airfi's register map documents 1.32, 1.5, 2.0, 2.1, 2.3, 2.5 and 2.7; and readin
 
 [^academy]: [Airfi Academy: Modbus RTU or Modbus TCP in air handling units](https://airfi.fi/en/airfi-academy/modbus-rtu-or-modbus-tcp-in-air-handling-units-key-differences-and-connection-methods/).
 
-[^reported]: Software 3.0.0, 3.0.2 and 3.2.0 report the previous map version, 2.4.5, 2.5 and 2.6. Software 3.0.2 and 3.2.0 still answer the registers of the map in this row.
+[^reported]: Software 3.0.0, 3.0.2 and 3.2.0 report the previous map version, 2.4.5, 2.5 and 2.6. Software 3.0.2 and 3.2.0 still return the registers of the map in this row.
 
 [^no-sensor]: About −60 to −63 °C (64906–64936) when no sensor is fitted; `3x00009` reads 0 instead on some software.
 
