@@ -50,7 +50,7 @@ These switches appear only when you turn them on in the plugin settings and the 
 
 | Switch                 | What it does                                                                                                         |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Fireplace function** | Creates overpressure indoors for a while, which helps when lighting a fireplace.                                     |
+| **Fireplace function** | Creates overpressure indoors, which helps when lighting a fireplace. It stays on for at most an hour.                |
 | **Sauna function**     | Keeps the unit from raising the ventilation when it detects a sudden rise in humidity.                               |
 | **Boosted cooling**    | The unit watches the temperatures and raises the airflow when cooler outdoor air can help, such as on summer nights. |
 
