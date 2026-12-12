@@ -27,6 +27,7 @@ Before opening a pull request:
 ```sh
 npm run lint    # ESLint and Prettier, no warnings allowed
 npm run build
+npm test        # unit tests with Vitest; npm run test:coverage also reports coverage
 ```
 
 ## Pull requests

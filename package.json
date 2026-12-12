@@ -24,7 +24,10 @@
     "lint": "eslint . --max-warnings=0",
     "watch": "npm run build && npm link && nodemon",
     "build": "rimraf ./dist && tsc",
-    "prepublishOnly": "npm run lint && npm run build"
+    "prepublishOnly": "npm run lint && npm run build && npm test",
+    "test": "tsc -p test && vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [
     "homebridge-plugin",
@@ -47,6 +50,7 @@
     "@types/eslint-config-prettier": "^6.11.3",
     "@types/node": "^26.2.0",
     "@types/semver": "^7.5.8",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.9.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.0.0",
@@ -56,6 +60,7 @@
     "rimraf": "^6.1.3",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.67.0"
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^5.1.2"
   }
 }

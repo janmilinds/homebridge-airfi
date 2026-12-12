@@ -96,10 +96,14 @@ Run before every commit, and fix everything they report:
 ```bash
 npm run lint    # ESLint + Prettier, zero warnings allowed
 npm run build   # tsc into dist/
+npm test        # type-checks test/ and runs Vitest
 ```
 
-There is no automated test suite yet; Vitest is the chosen framework. Until it exists, say plainly which behaviour
-was not tested.
+Tests live in `test/`, mirroring `src/` (`test/device/AirfiDevice.test.ts` tests `src/device/AirfiDevice.ts`).
+`test/helpers/AirfiSimulator.ts` holds a unit's registers in memory for one map version and replaces `modbus-serial`
+through `vi.mock`; a read past the end of its map fails as on the real unit. A bug fix gets a test that fails without
+the fix. A known bug not fixed yet is pinned with `it.fails`, which turns into `it` in the fix. Say plainly which
+behaviour the tests do not cover.
 
 `npm run watch` builds, links the plugin and runs a local Homebridge (`homebridge -I -D`) under nodemon. It runs until
 stopped: start it in the background, and ask before starting or restarting it because it uses the developer's own
