@@ -10,7 +10,7 @@
 [![License][license-shield]](LICENSE)
 
 Control your [Airfi](https://airfi.fi/en/air-handling-units/) ventilation unit from the Apple Home app and with Siri.
-The plugin talks to the unit directly over your own network, so it needs no cloud account and no internet connection.
+The plugin connects to the unit directly over your own network, so no cloud account or internet connection is needed.
 
 ## Why Homebridge Airfi
 
@@ -19,7 +19,7 @@ The plugin talks to the unit directly over your own network, so it needs no clou
 - **Temperatures and humidity for automations.** Outdoor, supply, extract and exhaust air temperatures and the extract
   air humidity appear as HomeKit sensors, ready for automations, such as boosting the ventilation when the humidity
   rises.
-- **Local only.** Homebridge talks to the unit over Modbus TCP in your own network.
+- **Local only.** Homebridge connects to the unit over Modbus TCP in your own network.
 
 Also included: switches for the fireplace, sauna and boosted cooling functions where the unit's software supports
 them, default names in English, Finnish and Swedish, and automatic reconnection when the unit has been out of reach.
@@ -43,11 +43,11 @@ The unit appears as one accessory, named after its model and serial number, for 
 These switches appear only when you turn them on in the plugin settings and the unit's software supports them
 (Modbus register map 2.5 or newer, which comes with software 3.0.0 or newer):
 
-| Switch                 | What it does                                                                                                         |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Fireplace function** | Creates overpressure indoors, which helps when lighting a fireplace. It stays on for at most an hour.                |
-| **Sauna function**     | Keeps the unit from raising the ventilation when it detects a sudden rise in humidity.                               |
-| **Boosted cooling**    | The unit watches the temperatures and raises the airflow when cooler outdoor air can help, such as on summer nights. |
+| Switch                 | What it does                                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Fireplace function** | Creates overpressure indoors, which helps when lighting a fireplace. It stays on for at most an hour.                         |
+| **Sauna function**     | Keeps the unit from raising the ventilation when it detects a sudden rise in humidity.                                        |
+| **Boosted cooling**    | Increases the airflow based on the measured temperatures when cooler outdoor air can cool the home, such as on summer nights. |
 
 The accessory information also shows the unit's model, serial number, software version and hardware version.
 
@@ -67,7 +67,7 @@ another version. Airfi's instructions for updating the software: [English](https
 - The unit connected to the same network as Homebridge, reachable on Modbus TCP port 502
 
 > [!TIP]
-> The plugin finds the unit by its IP address. Give the unit a fixed address in your router (a DHCP reservation), so
+> The plugin connects to the unit by its IP address. Give the unit a fixed address in your router (a DHCP reservation), so
 > that it does not change after a power cut or a router restart.
 
 ## Installation
@@ -168,16 +168,16 @@ select **Show as Separate Tiles**.
 
 - The plugin reads the unit every 3 seconds. A change you make in the Home app is sent to the unit within a second.
 - The temperature and humidity sensors and the accessory information are refreshed once a minute.
-- When Homebridge starts and the unit cannot be reached, the plugin tries again after 15 and 30 seconds and then every
-  minute. After 15 minutes it gives up until Homebridge is restarted.
+- If the unit cannot be reached when Homebridge starts, the connection is retried after 15 and 30 seconds and then
+  every minute. Retrying stops after 15 minutes, until Homebridge is restarted.
 - If the connection is lost while running, the plugin pauses for 10 seconds and then continues.
 
 ## Troubleshooting
 
 - **"Error initializing … (attempt 1)"** followed by retries: the plugin cannot reach the unit. Check that the unit
-  is powered on and connected to the network, and that its IP address and port are correct. The unit must answer on
-  TCP port 502 from the Homebridge machine.
-- **"Plugin configuration is invalid"**: the log line above it names the setting that is wrong, such as a serial
+  is powered on and connected to the network, and that its IP address and port are correct. TCP port 502 on the unit
+  must be reachable from the Homebridge machine.
+- **"Plugin configuration is invalid"**: the log line above it shows which setting is wrong, such as a serial
   number with letters in it.
 - **"Air handling unit firmware version 3.2.0 is unsupported"**: update the unit's software, or go back to an earlier
   version.
