@@ -103,7 +103,7 @@ Open the plugin's settings in the Homebridge UI (**Plugins** > **Homebridge Airf
 - **Serial number**: digits only. It is on the type plate inside the unit and in the Airfi app.
 
 Under **Air handling unit features**, turn on the [optional switches](#optional-switches) you want. Save, and restart
-Homebridge.
+Homebridge. A switch you turn off later disappears from the Home app at the next restart.
 
 > [!TIP]
 > Running the plugin as a [child bridge](https://github.com/homebridge/homebridge/wiki/Child-Bridges) keeps the rest of
