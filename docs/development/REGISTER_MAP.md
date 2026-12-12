@@ -71,6 +71,7 @@ ones uses the lengths of the lower one; a newer, unknown map uses those of 2.7.
 | `3x00006` | Extract air sensor                                         | 1.5   |
 | `3x00007` | Exhaust air sensor                                         | 1.5   |
 | `3x00008` | Supply air sensor, thermostat current temperature          | 1.5   |
+| `3x00014` | Extract air humidity sensor on map 1.5                     | 1.5   |
 | `3x00023` | Extract air humidity sensor                                | 2.0   |
 | `4x00001` | fan speed; the plugin writes 1–5, never 0                  | 1.5   |
 | `4x00005` | thermostat target, 10–21 °C in whole degrees               | 1.5   |
