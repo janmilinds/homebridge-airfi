@@ -115,6 +115,8 @@ Homebridge configuration. Agents have no access to a real Airfi unit; never clai
 - **[Conventional Commits](https://www.conventionalcommits.org/)** with the types `feat`, `fix`, `perf`, `build`,
   `refactor`, `chore`, `docs`, `test` and `ci`. Subject in lower case, no full stop, at most 100 characters. The type
   decides the version: `feat` raises the minor version, `fix` and `perf` the patch version, `!` the major version.
+  commitlint enforces the format on pull request titles (`.commitlintrc.json`); check a message before committing with
+  `printf '%s\n' "<subject>" | npx commitlint`.
 - **Dependencies:** `build(deps)` for runtime dependencies (they reach users), `chore(deps)` for development
   dependencies.
 - **No attribution trailers** such as `Co-Authored-By` in commit messages.

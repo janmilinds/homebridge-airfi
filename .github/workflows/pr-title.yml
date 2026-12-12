@@ -1,0 +1,44 @@
+# Pull requests are squash merged, so the title becomes the commit on main and
+# the changelog line for it. The rules are read from the base branch, so a pull
+# request cannot loosen them for itself.
+
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: PR title
+    # A body edit leaves the title as it was; only a title edit needs the check
+    # again.
+    if: ${{ !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.title != null) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the base branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check the title against the commit message rules
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund >/dev/null
+          printf '%s\n' "${TITLE}" | npx --no-install commitlint --verbose
