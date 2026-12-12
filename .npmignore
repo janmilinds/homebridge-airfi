@@ -15,6 +15,9 @@ images
 # eslint
 eslint.config.mjs
 
+# vitest
+vitest.config.mts
+
 # prettier
 .prettierrc
 
