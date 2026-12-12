@@ -21,6 +21,21 @@ export const MAP_REGISTER_COUNTS: Record<number, [number, number]> = {
   360: [52, 68],
 };
 
+/**
+ * Values a running unit typically holds, as `[register, value, map versions]`.
+ */
+const DEFAULT_VALUES: [RegisterAddress, number, number, number?][] = [
+  ['3x00004', 50, 150], // outdoor air 5.0 °C
+  ['3x00006', 215, 150], // extract air 21.5 °C
+  ['3x00007', 80, 150], // exhaust air 8.0 °C
+  ['3x00008', 175, 150], // supply air 17.5 °C
+  ['3x00014', 40, 150, 150], // extract air humidity 40 % on map 1.5
+  ['3x00023', 40, 200], // extract air humidity 40 % from map 2.0
+  ['4x00001', 3, 150], // fan speed 3
+  ['4x00005', 180, 150], // supply air setting 18 °C
+  ['4x00050', 18, 210], // supply air minimum 18 °C
+];
+
 interface AirfiSimulatorOptions {
   /** Hardware version as the unit reports it in `3x00001`. */
   hardware?: number;
@@ -82,6 +97,22 @@ export class AirfiSimulator {
     this.input = Array(inputCount).fill(0);
     this.holding = Array(holdingCount).fill(0);
     this.input.splice(0, 3, hardware, firmware, map);
+
+    for (const [registerAddress, value, since, until] of DEFAULT_VALUES) {
+      if (map >= since && map <= (until ?? Infinity)) {
+        this.set(registerAddress, value);
+      }
+    }
+  }
+
+  /**
+   * Whether the unit's map has the register.
+   */
+  has(registerAddress: RegisterAddress): boolean {
+    const [type, address] = registerAddress.split('x').map(Number);
+    const registers = type === RegisterType.Input ? this.input : this.holding;
+
+    return address >= 1 && address <= registers.length;
   }
 
   /**
@@ -96,13 +127,12 @@ export class AirfiSimulator {
    * Sets a register as the unit itself would, for example a new sensor value.
    */
   set(registerAddress: RegisterAddress, value: number): this {
-    const [type, address] = registerAddress.split('x').map(Number);
-    const registers = type === RegisterType.Input ? this.input : this.holding;
-
-    if (address < 1 || address > registers.length) {
+    if (!this.has(registerAddress)) {
       throw new Error(`${registerAddress} is not part of the unit's map`);
     }
 
+    const [type, address] = registerAddress.split('x').map(Number);
+    const registers = type === RegisterType.Input ? this.input : this.holding;
     registers[address - 1] = value;
     return this;
   }
