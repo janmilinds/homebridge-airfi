@@ -197,7 +197,7 @@ Version 2 changed how the unit is set up, and the old configuration does not car
 
 - Project guidelines for contributors and AI agents: [AGENTS.md](AGENTS.md)
 - Changes: [CHANGELOG.md](CHANGELOG.md)
-- Airfi's Modbus register maps: [docs/](docs/)
+- The unit's Modbus registers: [docs/development/REGISTER_MAP.md](docs/development/REGISTER_MAP.md)
 
 ## License
 
