@@ -20,7 +20,7 @@ through Homebridge. There is no cloud API.
 
 - `src/` — plugin code (TypeScript, compiled to `dist/` by `tsc`)
 - `src/i18n/` — default service names in `en`, `fi` and `sv`
-- `docs/` — Airfi's Modbus register map PDFs, the source of truth for register addresses and scaling
+- `docs/development/REGISTER_MAP.md` — the unit's Modbus registers, the source of truth for addresses and scaling
 - `images/` — pictures used by the README
 - `.agents/scratch/` — gitignored working space for plans and notes; never committed
 
@@ -70,7 +70,8 @@ Record such a change with `!` after the type and a `BREAKING CHANGE:` footer.
   read and write). Only holding registers can be written; `queueInsert` rejects anything else and any non-finite
   value.
 - **Scaling differs per register.** Temperatures are °C × 10 as a signed 16-bit integer. The supply air setpoint
-  `4x00005` is also × 10, but its minimum `4x00050` is whole degrees. Check the register map PDF, never guess.
+  `4x00005` is also × 10, but its minimum `4x00050` is whole degrees. Check `docs/development/REGISTER_MAP.md`, never
+  guess.
 - **The fan's Active state is inverted** on the unit: `4x00012` is 0 for home and 1 for away. Away keeps the
   ventilation running at the lowest speed; the unit is never switched off.
 - **A read past the end of the unit's register map fails as a whole.** Supporting a new register map version means
@@ -176,4 +177,5 @@ deliberate deviation, a constraint from the unit or HomeKit.
 
 - [Homebridge plugin development](https://developers.homebridge.io/)
 - [HAP service and characteristic types](https://developers.homebridge.io/#/service)
-- Airfi Modbus register maps: `docs/*.pdf` (newest: `docs/airfi-modbus-rekisterikartta-v.2.7.pdf`)
+- Airfi Modbus registers: [`docs/development/REGISTER_MAP.md`](docs/development/REGISTER_MAP.md); update it when a
+  new register map version or register comes into use
