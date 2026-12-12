@@ -24,10 +24,8 @@ describe('AirfiTemperatureSensorService', () => {
       expect(convertTemperature(value)).toBe(0);
     });
 
-    // Known bug: negative values are off by 0.1 °C because the conversion
-    // subtracts 65535 instead of 65536. Change these to `it.each` with the
-    // fix.
-    it.fails.each([
+    // Regression test: negative values were 0.1 °C too high.
+    it.each([
       [65535, -0.1],
       [65526, -1],
       [65336, -20],
@@ -76,5 +74,20 @@ describe('AirfiTemperatureSensorService', () => {
         expect(temperature.value).toBeCloseTo(12.3);
       }
     );
+
+    it('shows a temperature below zero', async () => {
+      unit.set('3x00004', 65436);
+
+      const { accessory } = await startAccessory();
+      const sensor = requireService(
+        accessory,
+        hap.Service.TemperatureSensor,
+        '_outdoorAirTemp'
+      );
+
+      expect(
+        sensor.getCharacteristic(hap.Characteristic.CurrentTemperature).value
+      ).toBe(-10);
+    });
   });
 });

@@ -62,9 +62,11 @@ export class AirfiTemperatureSensorService extends AirfiService {
 
     let temperatureValue = value;
 
-    // Convert negative value based on unsigned 16-bit integer value.
+    // The unit sends a signed 16-bit integer, which arrives unsigned. Only
+    // values above 62803 are taken as negative: the rest of the negative range
+    // would be colder than absolute zero.
     if (temperatureValue > 62803) {
-      temperatureValue = value - 65535;
+      temperatureValue = value - 65536;
     }
 
     return parseFloat((temperatureValue / 10).toFixed(1));
