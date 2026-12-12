@@ -97,9 +97,6 @@ npm run lint    # ESLint + Prettier, zero warnings allowed
 npm run build   # tsc into dist/
 ```
 
-`npm run lint` currently checks only the files directly in `src/`; until its glob is fixed, run
-`npx eslint src --max-warnings=0` as well.
-
 There is no automated test suite yet; Vitest is the chosen framework. Until it exists, say plainly which behaviour
 was not tested.
 
