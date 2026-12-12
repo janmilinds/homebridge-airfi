@@ -1,0 +1,84 @@
+name: Bug report
+description: Something does not work as described in the README.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Before you open an issue, search the [existing issues](https://github.com/janmilinds/homebridge-airfi/issues)
+        and check the [troubleshooting section](https://github.com/janmilinds/homebridge-airfi#troubleshooting) of the
+        README.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: 2.1.3
+    validations:
+      required: true
+  - type: input
+    id: homebridge-version
+    attributes:
+      label: Homebridge version
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: 24.11.0
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Unit model
+      options:
+        - Model 60
+        - Model 100
+        - Model 130
+        - Model 150
+        - Model 250
+        - Model 350
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: unit-versions
+    attributes:
+      label: Unit software and Modbus map version
+      description: The plugin logs both when Homebridge starts ("Firmware version" and "Modbus map version").
+      placeholder: Firmware 3.1.0, Modbus map 2.7.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Homebridge log
+      description: >
+        With Homebridge debug mode on, from the start of Homebridge to the moment the problem appears. Remove anything
+        you do not want to share.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Plugin configuration
+      description: The plugin's part of config.json.
+      render: json

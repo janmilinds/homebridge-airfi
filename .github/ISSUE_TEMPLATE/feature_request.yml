@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest something the plugin could do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do
+      description: What do you want to do with your unit in the Home app that you cannot do now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+      description: How would you like it to appear in the Home app?
+  - type: input
+    id: unit-versions
+    attributes:
+      label: Unit model, software and Modbus map version
+      description: Some features need a newer version of the unit's software.
+      placeholder: Model 60, firmware 3.1.0, Modbus map 2.7.0

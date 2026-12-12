@@ -1,0 +1,23 @@
+name: Question or help
+description: Ask for help with installing or configuring the plugin.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what have you tried?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Homebridge log
+      description: The plugin's lines from the Homebridge log, if any. Remove anything you do not want to share.
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Plugin configuration
+      description: The plugin's part of config.json.
+      render: json
