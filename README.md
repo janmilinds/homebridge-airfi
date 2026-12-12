@@ -12,11 +12,6 @@
 Control your [Airfi](https://airfi.fi/en/air-handling-units/) ventilation unit from the Apple Home app and with Siri.
 The plugin talks to the unit directly over your own network, so it needs no cloud account and no internet connection.
 
-> [!CAUTION]
-> **Updating from 1.x?** Version 2 has a new structure, and the plugin must be **configured again** after the update.
-> Home app automations and scenes that use the unit may need to be created again. See
-> [Updating from version 1.x](#updating-from-version-1x).
-
 ## Why Homebridge Airfi
 
 - **The unit in the Home app.** Set the ventilation speed, switch between at home and away, and set the supply air
@@ -87,6 +82,15 @@ npm install -g homebridge-airfi
 ```
 
 </details>
+
+### Updating from version 1.x
+
+Version 2 changed how the unit is set up, and the old configuration does not carry over:
+
+1. Update the plugin and open its settings.
+2. Add the unit again with its host, port, model and serial number, and save.
+3. Restart Homebridge.
+4. In the Home app, check the unit's room, and create again any scenes and automations that stopped working.
 
 ## Configuration
 
@@ -183,15 +187,6 @@ select **Show as Separate Tiles**.
 
 For a closer look, turn on Homebridge's debug mode (**Settings** > **Homebridge Debug Mode** in the Homebridge UI) and,
 if needed, `debug.printModbusMap`. Include that log when you [report a problem][issues].
-
-## Updating from version 1.x
-
-Version 2 changed how the unit is set up, and the old configuration does not carry over:
-
-1. Update the plugin and open its settings.
-2. Add the unit again with its host, port, model and serial number, and save.
-3. Restart Homebridge.
-4. In the Home app, check the unit's room, and create again any scenes and automations that stopped working.
 
 ## Development
 
