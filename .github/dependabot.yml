@@ -1,0 +1,48 @@
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Runtime dependencies reach users and show in the changelog; development
+    # dependencies do not.
+    commit-message:
+      prefix: build(deps)
+      prefix-development: chore(deps)
+    # Let new releases settle before opening a pull request.
+    cooldown:
+      semver-patch-days: 3
+      semver-minor-days: 7
+    # One pull request for the minor and patch updates of each kind; major
+    # updates stay separate.
+    groups:
+      production-dependencies:
+        dependency-type: production
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+      development-dependencies:
+        dependency-type: development
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore(deps)
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
