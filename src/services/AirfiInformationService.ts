@@ -101,7 +101,7 @@ export class AirfiInformationService extends AirfiService {
       )
     );
     this.service
-      .getCharacteristic(this.Characteristic.FirmwareRevision)
-      .updateValue(this.firmwareRevision);
+      .getCharacteristic(this.Characteristic.HardwareRevision)
+      .updateValue(this.hardwareRevision);
   }
 }

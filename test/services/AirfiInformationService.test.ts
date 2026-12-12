@@ -73,9 +73,9 @@ describe('AirfiInformationService', () => {
       ).resolves.toBe('1.2.0');
     });
 
-    // Known bug: updateState updates the firmware version twice and never
-    // the hardware version. Change this to `it` with the fix.
-    it.fails('shows the hardware version', async () => {
+    // Regression test: the hardware version was never shown, as the
+    // firmware version was updated twice instead.
+    it('shows the hardware version', async () => {
       const information = await startInformation();
 
       expect(information.getCharacteristic(HardwareRevision).value).toBe(
