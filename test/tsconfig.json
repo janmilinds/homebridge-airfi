@@ -2,7 +2,11 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "rootDir": "..",
-    "noEmit": true
+    "noEmit": true,
+    "declaration": false,
+    // Vitest runs the tests as ES modules through Vite.
+    "module": "preserve",
+    "moduleResolution": "bundler"
   },
   "include": ["**/*.ts", "../src", "../vitest.config.mts"]
 }
