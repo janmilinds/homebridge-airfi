@@ -13,7 +13,7 @@ code belongs here: the project's identity, its contracts, its traps and its work
 - **Repository:** janmilinds/homebridge-airfi
 - **Template:** [homebridge/homebridge-plugin-template](https://github.com/homebridge/homebridge-plugin-template)
 
-The plugin talks to the unit over **Modbus TCP** (`modbus-serial`) on the local network and exposes it to HomeKit
+The plugin connects to the unit over **Modbus TCP** (`modbus-serial`) on the local network and exposes it to HomeKit
 through Homebridge. There is no cloud API.
 
 **Key directories:**
@@ -26,7 +26,7 @@ through Homebridge. There is no cloud API.
 
 ## Architecture
 
-Each layer talks only to the one below it:
+Each layer calls only the one below it:
 
 ```text
 AirfiHomebridgePlatform          validates config, creates and restores accessories
@@ -44,8 +44,8 @@ AirfiHomebridgePlatform          validates config, creates and restores accessor
 - **The sync loop** ticks every second. Each tick opens a connection, writes the queue if it has anything, reads every
   register on every third tick, and closes. Services refresh their characteristics from the cache on their own
   `updateFrequency`.
-- **Initialisation** reads input registers 1–3 (hardware, firmware and register map version) first. If it fails, the
-  accessory retries after 15, 30 and then every 60 seconds, and gives up after 15 minutes.
+- **Initialisation** reads input registers 1–3 (hardware, firmware and register map version) first. If it fails, it is
+  retried after 15, 30 and then every 60 seconds, and retrying stops after 15 minutes.
 
 ## Contracts — breaking changes, warn before implementing
 
@@ -67,7 +67,7 @@ Record such a change with `!` after the type and a `BREAKING CHANGE:` footer.
 ## Traps
 
 - **Register addresses** are written as `3x00004` (input register 4, read only) or `4x00012` (holding register 12,
-  read and write). Only holding registers can be written; `queueInsert` refuses anything else and any non-finite
+  read and write). Only holding registers can be written; `queueInsert` rejects anything else and any non-finite
   value.
 - **Scaling differs per register.** Temperatures are °C × 10 as a signed 16-bit integer. The supply air setpoint
   `4x00005` is also × 10, but its minimum `4x00050` is whole degrees. Check the register map PDF, never guess.
@@ -158,6 +158,8 @@ commit body.
 
 - `README.md` is the complete user guide: installation, configuration, what appears in the Home app, troubleshooting.
   Update it in the same change as any behaviour a user can see.
+- Do not humanise the plugin, the unit or any software: they do not talk, find, ask, watch, try or give up. Say what
+  happens: the plugin connects, reads, retries; a value is written; retrying stops.
 - Write for Homebridge users who know their unit, not Modbus. Register addresses and map versions go after the
   plain-language sentence, never instead of it.
 - Do not create Markdown files in code directories or documentation in `.github/` beyond the files GitHub defines.
