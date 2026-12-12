@@ -82,7 +82,7 @@
               "title": "Expose Fireplace function switch",
               "type": "boolean",
               "default": false,
-              "description": "Creates an overpressure for 30 min."
+              "description": "Creates overpressure indoors for at most an hour, which helps when lighting a fireplace."
             },
             "exposeSaunaFunctionSwitch": {
               "title": "Expose Sauna function switch",
