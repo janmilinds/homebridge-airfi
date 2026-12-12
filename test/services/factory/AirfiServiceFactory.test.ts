@@ -171,12 +171,10 @@ describe('AirfiServiceFactory', () => {
       );
     });
 
-    // Known bug: clearExistingServices removes services while iterating over
-    // the same array, so it skips every other one. Services the plugin no
-    // longer creates can stay, and the fireplace and sauna switches stay in
-    // the Home app after the configuration stops exposing them. Change these
-    // to `it` with the fix.
-    it.fails('loses a service the plugin no longer creates', async () => {
+    // Regression tests: clearing the services skipped every other one, so
+    // the fireplace and sauna switches stayed in the Home app after the
+    // configuration stopped exposing them.
+    it('loses a service the plugin no longer creates', async () => {
       const { accessory } = await startAccessory();
       accessory.addService(hap.Service.Lightbulb, 'Unknown');
 
@@ -185,15 +183,12 @@ describe('AirfiServiceFactory', () => {
       expect(accessory.getService(hap.Service.Lightbulb)).toBeUndefined();
     });
 
-    it.fails(
-      'loses the switches the configuration no longer exposes',
-      async () => {
-        const { accessory } = await startAccessory(ALL_SWITCHES);
+    it('loses the switches the configuration no longer exposes', async () => {
+      const { accessory } = await startAccessory(ALL_SWITCHES);
 
-        await restart(accessory);
+      await restart(accessory);
 
-        expect(accessory.getService(hap.Service.Switch)).toBeUndefined();
-      }
-    );
+      expect(accessory.getService(hap.Service.Switch)).toBeUndefined();
+    });
   });
 });

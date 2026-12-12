@@ -74,11 +74,12 @@ export class AirfiServiceFactory {
    * Remove all existing services except AccessoryInformation.
    */
   private clearExistingServices(): void {
-    this.platformAccessory.services.forEach((service) => {
-      if (service.UUID !== this.platform.Service.AccessoryInformation.UUID) {
-        this.platformAccessory.removeService(service);
-      }
-    });
+    // removeService() shortens the array, so collect the services first.
+    this.platformAccessory.services
+      .filter(
+        ({ UUID }) => UUID !== this.platform.Service.AccessoryInformation.UUID
+      )
+      .forEach((service) => this.platformAccessory.removeService(service));
   }
 
   /**
