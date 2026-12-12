@@ -35,6 +35,7 @@ export type FanRotationSpeedState = 0 | 1 | 2 | 3 | 4 | 5;
 export interface FeatureFlags {
   fireplaceFunction: boolean;
   boostedCooling: boolean;
+  legacyHumidityRegister: boolean;
   minimumTemperatureSet: boolean;
   saunaFunction: boolean;
 }

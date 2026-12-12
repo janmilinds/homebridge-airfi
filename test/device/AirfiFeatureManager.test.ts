@@ -7,6 +7,7 @@ import { mockLogger } from '../helpers/logger';
 const NO_FEATURES: FeatureFlags = {
   fireplaceFunction: false,
   boostedCooling: false,
+  legacyHumidityRegister: false,
   minimumTemperatureSet: false,
   saunaFunction: false,
 };
@@ -85,7 +86,7 @@ describe('AirfiFeatureManager', () => {
 
   describe('feature flags', () => {
     it.each([
-      [150, NO_FEATURES],
+      [150, { ...NO_FEATURES, legacyHumidityRegister: true }],
       [200, NO_FEATURES],
       [210, { ...NO_FEATURES, minimumTemperatureSet: true }],
       [240, { ...NO_FEATURES, minimumTemperatureSet: true }],
@@ -94,6 +95,7 @@ describe('AirfiFeatureManager', () => {
         {
           fireplaceFunction: true,
           boostedCooling: true,
+          legacyHumidityRegister: false,
           minimumTemperatureSet: true,
           saunaFunction: true,
         },
@@ -103,6 +105,7 @@ describe('AirfiFeatureManager', () => {
         {
           fireplaceFunction: true,
           boostedCooling: true,
+          legacyHumidityRegister: false,
           minimumTemperatureSet: true,
           saunaFunction: true,
         },

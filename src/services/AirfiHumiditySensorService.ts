@@ -9,6 +9,9 @@ import { RegisterAddress, ServiceOptions } from '../types';
 export class AirfiHumiditySensorService extends AirfiService {
   static readonly READ_ADDRESS_RELATIVE_HUMIDITY: RegisterAddress = '3x00023';
 
+  static readonly READ_ADDRESS_RELATIVE_HUMIDITY_MAP_1_5: RegisterAddress =
+    '3x00014';
+
   private relativeHumidity = 0;
 
   /**
@@ -43,7 +46,9 @@ export class AirfiHumiditySensorService extends AirfiService {
   protected updateState() {
     // Read relative humidity value.
     this.relativeHumidity = this.device.getRegisterValue(
-      AirfiHumiditySensorService.READ_ADDRESS_RELATIVE_HUMIDITY
+      this.device.hasFeature('legacyHumidityRegister')
+        ? AirfiHumiditySensorService.READ_ADDRESS_RELATIVE_HUMIDITY_MAP_1_5
+        : AirfiHumiditySensorService.READ_ADDRESS_RELATIVE_HUMIDITY
     );
     this.service
       .getCharacteristic(this.Characteristic.CurrentRelativeHumidity)

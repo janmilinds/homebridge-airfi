@@ -8,6 +8,7 @@ export class AirfiFeatureManager {
   private readonly featureFlags: FeatureFlags = {
     fireplaceFunction: false,
     boostedCooling: false,
+    legacyHumidityRegister: false,
     minimumTemperatureSet: false,
     saunaFunction: false,
   };
@@ -140,6 +141,11 @@ export class AirfiFeatureManager {
    * Set feature flags based on the modbus map version.
    */
   private setFeatureFlags() {
+    // Map 1.5 has the humidity in 3x00014; map 2.0 moved it to 3x00023.
+    if (!semverGte(this.modbusMapVersion, '2.0.0')) {
+      this.featureFlags.legacyHumidityRegister = true;
+    }
+
     if (semverGte(this.modbusMapVersion, '2.1.0')) {
       this.featureFlags.minimumTemperatureSet = true;
     }

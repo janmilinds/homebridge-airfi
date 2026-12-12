@@ -37,13 +37,19 @@ describe('AirfiHumiditySensorService', () => {
     expect(humidity.value).toBe(55);
   });
 
-  // Known bug: map 1.5 has the humidity in 3x00014, but the plugin reads
-  // 3x00023 on every map. Change this to `it` with the fix.
-  it.fails('shows the extract air humidity on map 1.5', async () => {
+  // Regression test: map 1.5 has the humidity in 3x00014, but 3x00023 was
+  // read on every map.
+  it('shows the extract air humidity on map 1.5', async () => {
     unit = new AirfiSimulator({ map: 150 }).install();
+    unit.set('3x00023', 99);
 
     const humidity = await startHumiditySensor();
 
     expect(humidity.value).toBe(40);
+
+    unit.set('3x00014', 55);
+    await vi.advanceTimersByTimeAsync(65_000);
+
+    expect(humidity.value).toBe(55);
   });
 });
