@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-23
+
+### Added
+- Support for Node.js 26
+
+### Changed
+- Homebridge 2 support now requires a stable 2.x release (`^2.0.0`) instead of any 2.0.0 beta
+
+### Fixed
+- #62 show temperatures below 0 °C correctly; they were shown 0.1 °C too high (-1.0 °C as -0.9 °C)
+- #63 remove the fireplace and sauna switches from the Home app when they are turned off in the settings
+- #64 show the unit's hardware version in the Home app
+- #65 show the correct extract air humidity on units with Modbus register map 1.5
+- #50 say in the settings that the fireplace function lasts up to an hour, not 30 minutes
+
 ## [2.1.3] - 2026-12-02
 
 ### Fixed
